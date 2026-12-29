@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#1d303f">
-  <meta name="description" content="立ち絵1枚から、版画・ドット・線画・影絵・シールの素材を作る道具。絵はこの端末の外へ出ません。">
+  <meta name="description" content="立ち絵や写真から、版画・ドット・シールなどの素材を作り、模様や枠も作れる道具。絵はこの端末の外へ出ません。">
   <link rel="icon" href="./icon.svg">
   <title>立ち絵工房</title>
   <link rel="stylesheet" href="/src/style.css">
@@ -12,6 +12,11 @@
 <body>
   <header>
     <h1>立ち絵工房</h1>
+    <nav aria-label="作り方">
+      <button type="button" data-mode="portrait" aria-pressed="true">立ち絵の素材</button>
+      <button type="button" data-mode="studio" aria-pressed="false">いろいろ加工</button>
+      <button type="button" data-make>模様・枠を作る</button>
+    </nav>
     <button id="open" type="button">絵を開く</button>
     <button id="export" type="button" class="main" disabled>書き出す</button>
     <input id="file" type="file" accept="image/png,image/webp,image/jpeg,image/gif,image/avif" multiple hidden>
@@ -20,22 +25,25 @@
 
   <main id="empty">
     <button id="drop" type="button">
-      <strong>ここに立ち絵を置く</strong>
+      <strong>ここに絵を置く</strong>
       <span>押して選ぶ・貼り付ける（Ctrl+V）でも開けます。何枚でも一度に開けます。</span>
     </button>
-    <p>背景が透明で、塗りがはっきり分かれた絵が向いています。絵はこの端末の中だけで処理し、どこにも送りません。</p>
+    <p>「立ち絵の素材」は、背景が透明で塗りがはっきり分かれた立ち絵に向いています。「いろいろ加工」は、写真や手描きの絵にも使えます。</p>
+    <button type="button" data-make>絵を使わずに、模様や枠を作る</button>
+    <p>絵はこの端末の中だけで処理し、どこにも送りません。</p>
     <p class="note"><a href="./licenses.txt">使っているライブラリとライセンス</a></p>
   </main>
 
   <main id="work" hidden>
     <section id="source" aria-label="元の絵">
-      <div class="tools" role="group" aria-label="元の絵をさわったときの動き">
+      <div id="maker-box" hidden></div>
+      <div id="tools" class="tools" role="group" aria-label="元の絵をさわったときの動き">
         <button type="button" data-tool="color" aria-pressed="true">色を直す</button>
         <button type="button" data-tool="crop" aria-pressed="false">切り抜く</button>
         <button type="button" data-tool="face" aria-pressed="false">目と口</button>
       </div>
       <p id="tool-note" class="note"></p>
-      <div class="stage"><canvas id="src"></canvas></div>
+      <div class="stage" id="source-stage"><canvas id="src"></canvas></div>
       <div id="crops" class="row"></div>
       <div id="cut"></div>
       <div id="items" aria-label="開いた絵"></div>
@@ -45,10 +53,11 @@
       <div class="stage" id="desk"><canvas id="out"></canvas><p id="busy" role="status" hidden>作っています</p></div>
       <div id="brush" class="row" hidden></div>
       <div id="kinds" role="group" aria-label="素材の種類"></div>
+      <div id="looks" role="group" aria-label="加工の見本" hidden></div>
     </section>
 
     <section id="panel" aria-label="設定">
-      <h2>色</h2>
+      <h2 id="panel-title">色</h2>
       <div id="colors"></div>
       <h2 id="finish-title">仕上げ</h2>
       <div id="finish"></div>

@@ -1,9 +1,9 @@
 {
   "name": "tachie-kobo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "立ち絵を決めた色に塗り替え、版画・ドット・線画・影絵・シールの素材を作る道具",
+  "description": "立ち絵を決めた色に塗り替え、版画・ドット・線画・影絵・シールの素材を作る道具。いろいろな加工と、模様・枠も作れる",
   "scripts": {
     "start": "vite build && vite preview --open",
     "dev": "vite",
