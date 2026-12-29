@@ -1,0 +1,29 @@
+{
+  "name": "tachie-kobo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "立ち絵を決めた色に塗り替え、版画・ドット・線画・影絵・シールの素材を作る道具",
+  "scripts": {
+    "start": "vite build && vite preview --open",
+    "dev": "vite",
+    "licenses": "node scripts/licenses.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "deploy": "npm test && npm run build && npx firebase-tools deploy --only hosting"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "^6.0.1",
+    "@fontsource/zen-kaku-gothic-new": "^6.0.1",
+    "fflate": "^0.8.4",
+    "imagetracerjs": "^1.2.6",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
